@@ -1,0 +1,749 @@
+{
+  "kind": "public_metadata_not_live_research",
+  "observed": "2026-11-18",
+  "endpoints": {
+    "treg.web.search": {
+      "id": "treg.web.search",
+      "provider": "treg",
+      "provider_display": "treg",
+      "name": "web.search — routed: best of 20 providers, own keys first",
+      "summary": "Search the open web — provider-native result rows in `results`",
+      "method": "POST",
+      "path": "/web.search",
+      "scope": "",
+      "tier": "core",
+      "kind": "routed",
+      "domain": "search",
+      "call_template": "treg call treg.web.search --method POST --data '{\"q\":\"…\"}'",
+      "cost": {
+        "type": "per_success",
+        "value": 0.0,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "inferred",
+        "confidence": "documented",
+        "checked": null,
+        "varies": true,
+        "note": "Not free: $0–$0.16 per hit across 20 providers, 0% markup. A call also pays each provider tried before the hit that bills a miss (13 of 20 do), up to X-Treg-Route-Max-Cost (default $1); X-Treg-Route-Waterfall: 0 pays for one provider only",
+        "usd": 0.0
+      },
+      "async": null,
+      "platform_eligible": true,
+      "platform_blocked": null,
+      "miss": {
+        "status": 200,
+        "means": "output.results == []"
+      },
+      "status": null,
+      "status_note": null,
+      "superseded_by": null,
+      "verified": null,
+      "added": null,
+      "docs_url": "",
+      "has_example": false,
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "q": {
+            "type": "str",
+            "required": false,
+            "note": "identity"
+          },
+          "limit": {
+            "type": "int",
+            "required": false,
+            "note": "filter; default 10; maximum results, where the provider accepts one"
+          },
+          "contents": {
+            "type": "bool",
+            "required": false,
+            "note": "filter; true: asks a provider that returns each page's passages matching q (at its search price), so the names on a list page can be read without treg.web.extract. If it fails, the next provider answers without passages and _treg.ignored_filters names contents"
+          }
+        },
+        "note": "Send what you know; treg sends each provider only the fields it accepts ({q}). On a miss it tries the next provider, cheapest first. Options are X-Treg-Route-* headers, never body fields. The answer is {output, raw, _treg}; X-Treg-Served-By names the provider."
+      },
+      "test_request": {
+        "body": {
+          "q": "…"
+        }
+      },
+      "routed_children": [
+        "branddev.web.search",
+        "bravesearch.web.search",
+        "crawl4ai.web.search",
+        "diffbot.x.web-search",
+        "exa.web.search",
+        "firecrawl.web.search",
+        "keenable.web.search",
+        "linkup.web.search",
+        "octen.web.search",
+        "olostep.web.search",
+        "parallel.web.search",
+        "perplexity.web.search.fast",
+        "scrapegraphai.web.search",
+        "search1api.web.search",
+        "serper.web.search",
+        "spidercloud.web.search",
+        "tavily.web.search",
+        "tinyfish.web.search",
+        "valyu.web.search",
+        "you.web.search"
+      ],
+      "capability": "web.search",
+      "capability_description": "Search the open web by meaning or keyword",
+      "platform": "web",
+      "platform_label": "Open web & SEO data",
+      "observed": {
+        "samples": 2434577,
+        "decided": 2432615,
+        "ok_rate": 0.9894,
+        "p50_ms": null,
+        "p95_ms": null,
+        "last_ok_days": 0,
+        "hit_rate": null,
+        "hit_samples": 0
+      },
+      "wallet": {
+        "payable": false,
+        "reason": "routed",
+        "note": "a routed treg tool needs a treg account; sign in to call it"
+      },
+      "reviews": {
+        "teams": 0,
+        "samples": [
+          {
+            "usefulness": "not_useful",
+            "reason": "Failed with catalog_parameter_invalid on firecrawl body.limit; Prefer tinyfish was ignored on that hop.",
+            "client": "mcp",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "not_useful",
+            "reason": "Request failed or returned no usable result; failure retained in audit.",
+            "client": "cli",
+            "month": "2026-11"
+          }
+        ]
+      }
+    },
+    "treg.web.extract": {
+      "id": "treg.web.extract",
+      "provider": "treg",
+      "provider_display": "treg",
+      "name": "web.extract — routed: best of 15 providers, own keys first",
+      "summary": "Extract clean content from one web page — provider-native rows in `pages`",
+      "method": "POST",
+      "path": "/web.extract",
+      "scope": "",
+      "tier": "core",
+      "kind": "routed",
+      "domain": "extract",
+      "call_template": "treg call treg.web.extract --method POST --data '{\"url\":\"https://example.com\"}'",
+      "cost": {
+        "type": "per_success",
+        "value": 0.0,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "inferred",
+        "confidence": "documented",
+        "checked": null,
+        "varies": true,
+        "note": "Not free: $0–$0.01 per hit across 15 providers, 0% markup. A call also pays each provider tried before the hit that bills a miss (6 of 15 do), up to X-Treg-Route-Max-Cost (default $1); X-Treg-Route-Waterfall: 0 pays for one provider only",
+        "usd": 0.0
+      },
+      "async": null,
+      "platform_eligible": true,
+      "platform_blocked": null,
+      "miss": {
+        "status": 200,
+        "means": "output.pages == []"
+      },
+      "status": null,
+      "status_note": null,
+      "superseded_by": null,
+      "verified": null,
+      "added": null,
+      "docs_url": "",
+      "has_example": false,
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "url": {
+            "type": "url",
+            "required": false,
+            "note": "identity"
+          }
+        },
+        "note": "Send what you know; treg sends each provider only the fields it accepts ({url}). Omit a field you don't have: a url field holding something else, such as N/A, is refused (422 invalid_identity). On a miss it tries the next provider, cheapest first. Options are X-Treg-Route-* headers, never body fields. The answer is {output, raw, _treg}; X-Treg-Served-By names the provider."
+      },
+      "test_request": {
+        "body": {
+          "url": "https://example.com"
+        }
+      },
+      "routed_children": [
+        "anyapi.web.scrape",
+        "branddev.web.scrape",
+        "crawl4ai.web.scrape",
+        "exa.web.contents.get",
+        "firecrawl.web.scrape",
+        "keenable.web.fetch",
+        "linkup.web.fetch",
+        "olostep.web.scrape",
+        "parallel.web.extract",
+        "scrapegraphai.web.scrape",
+        "search1api.web.crawl",
+        "serper.web.extract",
+        "tavily.web.extract",
+        "tinyfish.web.fetch",
+        "you.web.contents"
+      ],
+      "capability": "web.extract",
+      "capability_description": "Extract clean content from web pages",
+      "platform": "web",
+      "platform_label": "Open web & SEO data",
+      "observed": {
+        "samples": 3135271,
+        "decided": 2855691,
+        "ok_rate": 0.9041,
+        "p50_ms": null,
+        "p95_ms": null,
+        "last_ok_days": 0,
+        "hit_rate": null,
+        "hit_samples": 0
+      },
+      "wallet": {
+        "payable": false,
+        "reason": "routed",
+        "note": "a routed treg tool needs a treg account; sign in to call it"
+      },
+      "reviews": {
+        "teams": 0,
+        "samples": [
+          {
+            "usefulness": "not_useful",
+            "reason": "Returned HTTP 404 for the requested public identity source; identity could not be verified.",
+            "client": "cli",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "partly",
+            "reason": "Routed scrape hit an Akamai bot block on ssa.gov and reported a misleading 404 for pages that do exist (e.g. /oact/cola/pia.html redirects to Benefits.html). Cost 0 but burned calls.",
+            "client": "mcp",
+            "month": "2026-10"
+          }
+        ]
+      }
+    },
+    "tinyfish.web.fetch": {
+      "id": "tinyfish.web.fetch",
+      "provider": "tinyfish",
+      "provider_display": "TinyFish",
+      "name": "Fetch cleaned page content (not source HTML)",
+      "summary": "Fetches web pages, renders JavaScript-heavy pages when needed, and returns clean extracted content in your preferred format (Markdown, cleaned semantic HTML, or a structured JSON tree), with optional links, metadata, and selectors.",
+      "method": "POST",
+      "path": "/",
+      "scope": "any_account",
+      "tier": "core",
+      "kind": "data",
+      "domain": "extract",
+      "call_template": "treg call tinyfish.web.fetch --method POST --data '{\"urls\":[\"https://example.com\"],\"format\":\"markdown\",\"links\":true,\"ttl\":0}'",
+      "cost": {
+        "type": "free",
+        "value": 0,
+        "currency": "USD",
+        "unit": "call",
+        "source": "docs",
+        "source_url": "https://www.tinyfish.ai/pricing",
+        "checked": "2026-09-23",
+        "confidence": "verified",
+        "note": "TinyFish lists Fetch at $0.00 per URL; a live fetch left the wallet unchanged.",
+        "usd": 0.0
+      },
+      "async": null,
+      "platform_eligible": true,
+      "platform_blocked": null,
+      "miss": null,
+      "not_found": {
+        "status": 200,
+        "means": "the site itself answered 404: the page does not exist"
+      },
+      "status": null,
+      "status_note": null,
+      "superseded_by": null,
+      "verified": "2026-09-23",
+      "added": "2026-09-23",
+      "docs_url": "https://docs.tinyfish.ai/api-reference/fetch-and-extract-content-from-urls",
+      "has_example": true,
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "urls": {
+            "type": "array[string]",
+            "required": true,
+            "minItems": 1,
+            "maxItems": 10,
+            "example": [
+              "https://example.com"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "required": false
+          },
+          "format": {
+            "type": "string",
+            "required": false,
+            "default": "markdown",
+            "enum": [
+              "html",
+              "markdown",
+              "json"
+            ],
+            "note": "markdown (default) for LLM consumption; html returns cleaned semantic HTML, not the page source — head scripts (including application/ld+json), forms, mailto targets and many attributes are removed; json returns a structured document tree. TinyFish has no raw/source-HTML format on this route; for HTML as the browser received it (head and scripts intact), use anyapi.web.scrape with formats including html."
+          },
+          "links": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "image_links": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "page_metadata": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "ttl": {
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "note": "TinyFish cache lifetime in seconds; 0 requests a fresh fetch."
+          },
+          "per_url_timeout_ms": {
+            "type": "integer",
+            "required": false,
+            "min": 1
+          },
+          "if_none_match": {
+            "type": "string",
+            "required": false
+          },
+          "if_modified_since": {
+            "type": "string",
+            "required": false
+          },
+          "include_etag_and_last_modified": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "include_selectors": {
+            "type": "array[string]",
+            "required": false
+          },
+          "exclude_selectors": {
+            "type": "array[string]",
+            "required": false
+          }
+        }
+      },
+      "test_request": {
+        "body": {
+          "urls": [
+            "https://example.com"
+          ],
+          "format": "markdown",
+          "links": true,
+          "ttl": 0
+        }
+      },
+      "capability": "web.extract",
+      "capability_description": "Extract clean content from web pages",
+      "platform": "web",
+      "platform_label": "Open web & SEO data",
+      "observed": {
+        "samples": 3348182,
+        "decided": 3129671,
+        "ok_rate": 0.7312,
+        "p50_ms": 2854,
+        "p95_ms": 19349,
+        "last_ok_days": 0,
+        "hit_rate": 0.7003,
+        "hit_samples": 2800825
+      },
+      "wallet": {
+        "payable": false,
+        "reason": "free",
+        "note": "this call is free, and free calls need a treg account; sign in to call it"
+      },
+      "reviews": {
+        "teams": 50,
+        "samples": [
+          {
+            "usefulness": "useful",
+            "reason": "Official LinkedIn Posts API specification, scopes (w_organization_social, w_member_social) and REST endpoints",
+            "client": "cli",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "useful",
+            "reason": "Successfully extracted page markdown content",
+            "client": "mcp",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "partly",
+            "reason": "Found Mobile140 category and price-filter URL patterns, but product cards on the homepage were empty.",
+            "client": "mcp",
+            "month": "2026-11"
+          }
+        ],
+        "share": {
+          "useful": 0.74,
+          "partly": 0.21,
+          "not_useful": 0.05
+        }
+      }
+    },
+    "dataforseo.google.domain.ranked_keywords": {
+      "id": "dataforseo.google.domain.ranked_keywords",
+      "provider": "dataforseo",
+      "provider_display": "DataForSEO",
+      "name": "Keywords a domain ranks for in Google — position, volume",
+      "summary": "Keywords a domain or URL ranks for in Google, with position, volume and SERP element",
+      "method": "POST",
+      "path": "/dataforseo_labs/google/ranked_keywords/live",
+      "scope": "any_account",
+      "tier": "core",
+      "kind": "data",
+      "domain": "domain",
+      "call_template": "treg call dataforseo.google.domain.ranked_keywords --method POST --data '[{\"target\":\"moz.com\",\"location_code\":2840,\"language_code\":\"en\",\"limit\":2}]'",
+      "cost": {
+        "type": "per_call",
+        "value": 0.012,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "display": {
+          "unit": "call",
+          "variable": true
+        },
+        "reported_charge": {
+          "path": "cost",
+          "unit": "usd"
+        },
+        "source": "rate_card_api",
+        "source_url": "https://api.dataforseo.com/v3/appendix/user_data",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "note": "$0.012 per request + $0.00012 per returned keyword, so the quoted $0.012 is the floor: a full default page (limit 100) is about $0.024 and limit 1000 about $0.132. Confirmed against the account's own machine-readable rate card (GET /appendix/user_data -> result[0].price). The response `cost` is the exact charge and settles the call",
+        "usd": 0.012,
+        "display_usd": 0.012,
+        "display_unit": "call",
+        "display_suffix": "+",
+        "display_prefix": ""
+      },
+      "async": null,
+      "platform_eligible": true,
+      "platform_blocked": null,
+      "miss": null,
+      "status": null,
+      "status_note": null,
+      "superseded_by": null,
+      "verified": "2026-07-28",
+      "added": "2026-07-28",
+      "docs_url": "https://docs.dataforseo.com/v3/dataforseo_labs/google/ranked_keywords/live/",
+      "has_example": true,
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "target": {
+            "type": "string",
+            "required": true,
+            "note": "domain without scheme or www, or a full page URL",
+            "example": "moz.com"
+          },
+          "location_code": {
+            "type": "integer",
+            "required": true,
+            "note": "one of location_code | location_name; codes from the Labs locations list (GET /v3/dataforseo_labs/locations_and_languages, free). 2840 = United States. 2076 is Brazil (not Morocco); Morocco is 2504",
+            "example": 2840
+          },
+          "language_code": {
+            "type": "string",
+            "required": true,
+            "note": "one of language_code | language_name; must be a language available for that location (pair from GET /v3/dataforseo_labs/locations_and_languages, free). Invalid Field language_code usually means an unsupported pair — e.g. 2076+fr fails (Brazil is pt); Morocco French is 2504+fr (also ar)",
+            "example": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "required": false,
+            "note": "1-1000; default 100",
+            "example": 2
+          },
+          "offset": {
+            "type": "integer",
+            "required": false,
+            "note": "default 0"
+          },
+          "item_types": {
+            "type": "array",
+            "required": false,
+            "note": "SERP element types to count as ranking, e.g. [\"organic\",\"paid\",\"featured_snippet\"]"
+          },
+          "historical_serp_mode": {
+            "type": "string",
+            "required": false,
+            "note": "live (default) | lost | all"
+          },
+          "load_rank_absolute": {
+            "type": "boolean",
+            "required": false,
+            "note": "include absolute SERP position; default false"
+          },
+          "filters": {
+            "type": "array",
+            "required": false,
+            "note": "max 8 conditions"
+          },
+          "order_by": {
+            "type": "array",
+            "required": false,
+            "note": "max 3 rules. Flat array of comma-separated \"field,direction\" strings (asc or desc). Field names match filters. Nested [[\"field\",\"desc\"]] (the filters-array shape) returns 40501 Invalid Field: 'order_by'.",
+            "example": [
+              "keyword_data.keyword_info.search_volume,desc"
+            ]
+          }
+        },
+        "note": "POST body is an array with exactly 1 task object (Live endpoints do not support multi-task arrays). Supported location+language pairs: https://docs.dataforseo.com/v3/dataforseo_labs/locations_and_languages/. A limit near 1000 on a large domain can answer more than treg's 8 MiB response limit: that call is refused with 502 response_buffer_limit and not charged, so page with a smaller limit and offset"
+      },
+      "test_request": {
+        "body": [
+          {
+            "target": "moz.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "limit": 2
+          }
+        ]
+      },
+      "capability": "google.domain.ranked_keywords",
+      "capability_description": "Keywords a domain already ranks for",
+      "platform": "google",
+      "platform_label": "Google Keyword Data",
+      "observed": {
+        "samples": 58682,
+        "decided": 58653,
+        "ok_rate": 0.9934,
+        "p50_ms": 1361,
+        "p95_ms": 3814,
+        "last_ok_days": 0,
+        "hit_rate": null,
+        "hit_samples": 0
+      },
+      "wallet": {
+        "payable": true,
+        "protocols": [
+          "mpp"
+        ],
+        "minimum_payment_micro": 10000,
+        "fee_bps": 0,
+        "note": "pay per call with a wallet, no account. A payment is at least $0.01; the call is charged only its real price, and the rest stays as this wallet's credit for its next calls (credit is not paid back as money)."
+      },
+      "reviews": {
+        "teams": 50,
+        "samples": [
+          {
+            "usefulness": "useful",
+            "reason": "Accurate empty result for a domain with no organic rankings.",
+            "client": "cli",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "useful",
+            "reason": "1000 mots-clés FR avec URL, base de l'analyse",
+            "client": "claude-code",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "useful",
+            "reason": "Top-3 filter plus volume sort returned the 100 biggest top-3 queries with ranking URLs and previous rank; total matched the historical endpoint's current top-3 count.",
+            "client": "mcp",
+            "month": "2026-11"
+          }
+        ],
+        "share": {
+          "useful": 0.89,
+          "partly": 0.1,
+          "not_useful": 0.01
+        }
+      }
+    },
+    "dataforseo.web.backlinks.list": {
+      "id": "dataforseo.web.backlinks.list",
+      "provider": "dataforseo",
+      "provider_display": "DataForSEO",
+      "name": "Backlinks pointing to a domain or URL — anchor, rank",
+      "summary": "Individual backlinks — source page, anchor, follow status, first seen, page/domain rank",
+      "method": "POST",
+      "path": "/backlinks/backlinks/live",
+      "scope": "any_account",
+      "tier": "core",
+      "kind": "data",
+      "domain": "backlinks",
+      "call_template": "treg call dataforseo.web.backlinks.list --method POST --data '[{\"target\":\"moz.com\",\"limit\":2,\"mode\":\"one_per_domain\"}]'",
+      "cost": {
+        "type": "per_call",
+        "value": 0.024,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "reported_charge": {
+          "path": "cost",
+          "unit": "usd"
+        },
+        "source": "rate_card_api",
+        "source_url": "https://api.dataforseo.com/v3/appendix/user_data",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "note": "$0.024 per request + $0.000036 per returned row; confirmed against the account's own machine-readable rate card (GET /appendix/user_data -> result[0].price). The endpoint itself is unverified, but this price is not a guess",
+        "usd": 0.024
+      },
+      "async": null,
+      "platform_eligible": true,
+      "platform_blocked": null,
+      "miss": null,
+      "status": null,
+      "status_note": null,
+      "superseded_by": null,
+      "verified": "2026-07-28",
+      "added": "2026-07-28",
+      "docs_url": "https://docs.dataforseo.com/v3/backlinks/backlinks/live/",
+      "has_example": true,
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "target": {
+            "type": "string",
+            "required": true,
+            "note": "domain/subdomain without scheme or www, or a full page URL",
+            "example": "moz.com"
+          },
+          "limit": {
+            "type": "integer",
+            "required": false,
+            "note": "1-1000; default 100. Priced per row, so keep it small",
+            "example": 2
+          },
+          "offset": {
+            "type": "integer",
+            "required": false,
+            "note": "default 0, max 20000; beyond that use search_after_token"
+          },
+          "mode": {
+            "type": "string",
+            "required": false,
+            "note": "as_is | one_per_domain | one_per_anchor; default as_is"
+          },
+          "backlinks_status_type": {
+            "type": "string",
+            "required": false,
+            "note": "all | live | lost; default live"
+          },
+          "include_subdomains": {
+            "type": "boolean",
+            "required": false,
+            "note": "default true"
+          },
+          "exclude_internal_backlinks": {
+            "type": "boolean",
+            "required": false,
+            "note": "default true"
+          },
+          "filters": {
+            "type": "array",
+            "required": false,
+            "note": "max 8 conditions"
+          },
+          "order_by": {
+            "type": "array",
+            "required": false,
+            "note": "max 3 rules, e.g. [\"rank,desc\"]"
+          }
+        },
+        "note": "POST body is an array with exactly 1 task object (Live endpoints do not support multi-task arrays)"
+      },
+      "test_request": {
+        "body": [
+          {
+            "target": "moz.com",
+            "limit": 2,
+            "mode": "one_per_domain"
+          }
+        ]
+      },
+      "capability": "web.backlinks.list",
+      "capability_description": "List individual backlinks to a target",
+      "platform": "web",
+      "platform_label": "Open web & SEO data",
+      "observed": {
+        "samples": 7855,
+        "decided": 7850,
+        "ok_rate": 0.9999,
+        "p50_ms": 1031,
+        "p95_ms": 2776,
+        "last_ok_days": 0,
+        "hit_rate": 1.0,
+        "hit_samples": 7561
+      },
+      "wallet": {
+        "payable": true,
+        "protocols": [
+          "mpp"
+        ],
+        "minimum_payment_micro": 10000,
+        "fee_bps": 0,
+        "note": "pay per call with a wallet, no account. A payment is at least $0.01; the call is charged only its real price, and the rest stays as this wallet's credit for its next calls (credit is not paid back as money)."
+      },
+      "reviews": {
+        "teams": 10,
+        "samples": [
+          {
+            "usefulness": "useful",
+            "reason": "backlink source-domain filter gave a clean zero-row answer",
+            "client": "cli",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "useful",
+            "reason": "Complete live backlink list with source URL, anchor, follow flag and spam score showed only PBN and link-selling pages, no legitimate citations.",
+            "client": "mcp",
+            "month": "2026-11"
+          },
+          {
+            "usefulness": "useful",
+            "reason": "One-per-domain backlink list with source domain rank, spam score, anchor and page language let me separate editorial links from spam-network links across 1,700 domains.",
+            "client": "claude-code",
+            "month": "2026-11"
+          }
+        ],
+        "share": {
+          "useful": 0.97,
+          "partly": 0.03,
+          "not_useful": 0.0
+        }
+      }
+    }
+  },
+  "locations": {
+    "source": "https://cdn.dataforseo.com/v3/locations/locations_and_languages_dataforseo_labs_2026_11_02.csv",
+    "sha256": "4634f2437cca5cd8edb773114dfe6bc9e89864d9b8b5154f246901b09bf8a6b3",
+    "docs": "https://docs.dataforseo.com/v3/dataforseo_labs_locations_and_languages/"
+  }
+}

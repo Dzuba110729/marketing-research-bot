@@ -1,0 +1,282 @@
+{
+  "observed_at": "2026-11-18T14:26:49.983367+03:00",
+  "kind": "real_public_catalog_metadata_not_paid_provider_verification",
+  "rows": [
+    {
+      "requested_id": "treg.web.search",
+      "source": "https://treg.to/catalog/endpoints/treg.web.search",
+      "method": "POST",
+      "id": "treg.web.search",
+      "cost": {
+        "type": "per_success",
+        "value": 0.0,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "inferred",
+        "confidence": "documented",
+        "checked": null,
+        "varies": true,
+        "note": "Not free: $0–$0.16 per hit across 20 providers, 0% markup. A call also pays each provider tried before the hit that bills a miss (13 of 20 do), up to X-Treg-Route-Max-Cost (default $1); X-Treg-Route-Waterfall: 0 pays for one provider only",
+        "usd": 0.0
+      },
+      "input_fields": {
+        "q": {
+          "type": "str",
+          "required": false
+        },
+        "limit": {
+          "type": "int",
+          "required": false
+        },
+        "contents": {
+          "type": "bool",
+          "required": false
+        }
+      }
+    },
+    {
+      "requested_id": "treg.web.extract",
+      "source": "https://treg.to/catalog/endpoints/treg.web.extract",
+      "method": "POST",
+      "id": "treg.web.extract",
+      "cost": {
+        "type": "per_success",
+        "value": 0.0,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "inferred",
+        "confidence": "documented",
+        "checked": null,
+        "varies": true,
+        "note": "Not free: $0–$0.01 per hit across 15 providers, 0% markup. A call also pays each provider tried before the hit that bills a miss (6 of 15 do), up to X-Treg-Route-Max-Cost (default $1); X-Treg-Route-Waterfall: 0 pays for one provider only",
+        "usd": 0.0
+      },
+      "input_fields": {
+        "url": {
+          "type": "url",
+          "required": false
+        }
+      }
+    },
+    {
+      "requested_id": "dataforseo.google.domain.ranked_keywords",
+      "source": "https://treg.to/catalog/endpoints/dataforseo.google.domain.ranked_keywords",
+      "method": "POST",
+      "id": "dataforseo.google.domain.ranked_keywords",
+      "cost": {
+        "type": "per_call",
+        "value": 0.012,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "display": {
+          "unit": "call",
+          "variable": true
+        },
+        "reported_charge": {
+          "path": "cost",
+          "unit": "usd"
+        },
+        "source": "rate_card_api",
+        "source_url": "https://api.dataforseo.com/v3/appendix/user_data",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "note": "$0.012 per request + $0.00012 per returned keyword, so the quoted $0.012 is the floor: a full default page (limit 100) is about $0.024 and limit 1000 about $0.132. Confirmed against the account's own machine-readable rate card (GET /appendix/user_data -> result[0].price). The response `cost` is the exact charge and settles the call",
+        "usd": 0.012,
+        "display_usd": 0.012,
+        "display_unit": "call",
+        "display_suffix": "+",
+        "display_prefix": ""
+      },
+      "input_fields": {
+        "target": {
+          "type": "string",
+          "required": true
+        },
+        "location_code": {
+          "type": "integer",
+          "required": true
+        },
+        "language_code": {
+          "type": "string",
+          "required": true
+        },
+        "limit": {
+          "type": "integer",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false
+        },
+        "item_types": {
+          "type": "array",
+          "required": false
+        },
+        "historical_serp_mode": {
+          "type": "string",
+          "required": false
+        },
+        "load_rank_absolute": {
+          "type": "boolean",
+          "required": false
+        },
+        "filters": {
+          "type": "array",
+          "required": false
+        },
+        "order_by": {
+          "type": "array",
+          "required": false
+        }
+      }
+    },
+    {
+      "requested_id": "dataforseo.x.dataforseo-labs-google-historical-rank-overview-live",
+      "source": "https://treg.to/catalog/endpoints/dataforseo.x.dataforseo-labs-google-historical-rank-overview-live",
+      "method": "POST",
+      "id": "dataforseo.x.dataforseo-labs-google-historical-rank-overview-live",
+      "cost": {
+        "type": "per_call",
+        "value": 0.15,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "display": {
+          "unit": "call",
+          "variable": true
+        },
+        "reported_charge": {
+          "path": "cost",
+          "unit": "usd"
+        },
+        "source": "observed",
+        "checked": "2026-11-03",
+        "confidence": "verified",
+        "note": "DataForSEO bills by monthly rows returned, not per call: most observed charges fit about $0.12 plus $0.0012 per month in the `date_from`..`date_to` window (3 months $0.1236, the default 6 months about $0.128, 24-25 months $0.149-$0.15, the full history from 2020-10-01 about $0.21). The response `cost` is the exact charge and settles the call, so a long window can settle above this $0.15 estimate. `X-Treg-Route-Max-Cost` is checked against the estimate before the call, not against the settled charge; narrow `date_from` to stay under a cap.",
+        "usd": 0.15,
+        "display_usd": 0.15,
+        "display_unit": "call",
+        "display_suffix": "+",
+        "display_prefix": ""
+      },
+      "input_fields": {
+        "target": {
+          "type": "string",
+          "required": false
+        },
+        "location_name": {
+          "type": "string",
+          "required": false
+        },
+        "location_code": {
+          "type": "integer",
+          "required": false
+        },
+        "language_name": {
+          "type": "string",
+          "required": false
+        },
+        "language_code": {
+          "type": "string",
+          "required": false
+        },
+        "date_from": {
+          "type": "string",
+          "required": false
+        },
+        "date_to": {
+          "type": "string",
+          "required": false
+        },
+        "correlate": {
+          "type": "boolean",
+          "required": false
+        },
+        "ignore_synonyms": {
+          "type": "boolean",
+          "required": false
+        },
+        "include_clickstream_data": {
+          "type": "boolean",
+          "required": false
+        },
+        "tag": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "requested_id": "dataforseo/backlinks/backlinks/live",
+      "state": "unavailable",
+      "http_status": 404
+    },
+    {
+      "id": "dataforseo.web.backlinks.list",
+      "source": "https://treg.to/catalog/endpoints/dataforseo.web.backlinks.list",
+      "method": "POST",
+      "cost": {
+        "type": "per_call",
+        "value": 0.024,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "reported_charge": {
+          "path": "cost",
+          "unit": "usd"
+        },
+        "source": "rate_card_api",
+        "source_url": "https://api.dataforseo.com/v3/appendix/user_data",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "note": "$0.024 per request + $0.000036 per returned row; confirmed against the account's own machine-readable rate card (GET /appendix/user_data -> result[0].price). The endpoint itself is unverified, but this price is not a guess",
+        "usd": 0.024
+      },
+      "input_fields": {
+        "target": {
+          "type": "string",
+          "required": true
+        },
+        "limit": {
+          "type": "integer",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false
+        },
+        "mode": {
+          "type": "string",
+          "required": false
+        },
+        "backlinks_status_type": {
+          "type": "string",
+          "required": false
+        },
+        "include_subdomains": {
+          "type": "boolean",
+          "required": false
+        },
+        "exclude_internal_backlinks": {
+          "type": "boolean",
+          "required": false
+        },
+        "filters": {
+          "type": "array",
+          "required": false
+        },
+        "order_by": {
+          "type": "array",
+          "required": false
+        }
+      }
+    }
+  ],
+  "changes": [
+    "Replaced 404 legacy backlinks path with dataforseo.web.backlinks.list.",
+    "Ranked keywords catalog exposes location_code, not the prototype location_name: adapter compatibility remains for stage 4."
+  ]
+}

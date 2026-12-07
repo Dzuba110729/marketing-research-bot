@@ -1,0 +1,10 @@
+{
+  "registry": "https://pypi.org/pypi/playwright/1.64.1/json",
+  "version": "1.64.1",
+  "filename": "playwright-1.64.1-py3-none-macosx_11_0_arm64.whl",
+  "sha256": "59f7b041284ce8d1b72098ae50ca48a2d83692eec25154ab5ba79d4b6b4fe8a9",
+  "requires_dist": [
+    "pyee<15,>=13",
+    "greenlet<4.0.0,>=3.1.1"
+  ]
+}

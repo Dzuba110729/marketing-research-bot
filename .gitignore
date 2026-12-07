@@ -1,0 +1,30 @@
+# Track the public distribution. Local reports and operational state are private.
+*
+!/.gitignore
+!/.env.example
+!/.python-version
+!/*.py
+!/requirements-auth.txt
+!/requirements-*.lock
+!/README.md
+!/ADAPTIVE.md
+!/DURABILITY.md
+!/READINESS.md
+!/OPERATIONS.md
+!/REPORTING_POLICY.md
+!/REA Growth.command
+!/.agents/
+!/.agents/skills/
+!/.agents/skills/rea-growth-ru/
+!/.agents/skills/rea-growth-ru/SKILL.md
+!/diagnostics/
+!/diagnostics/adaptive-catalog-2026-11-18.json
+!/diagnostics/provider-catalog-2026-11-18.json
+!/diagnostics/dataforseo-labs-locations-2026-11-02.csv
+!/diagnostics/playwright-registry-stage9.json
+!/diagnostics/playwright-registry-stage9-1.64.1-metadata.json
+!/tests/
+!/tests/*.py
+!/tests/fixtures/
+!/tests/fixtures/adaptive_protocol.json
+!/tests/fixtures/visual-page.html

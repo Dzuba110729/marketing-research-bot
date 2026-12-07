@@ -1,0 +1,118 @@
+location_code,location_name,location_code_parent,country_iso_code,location_type,available_sources,language_name,language_code,keywords,serps
+2008,Albania,,AL,Country,google,Albanian,sq,2314106,218830
+2012,Algeria,,DZ,Country,google,French,fr,32080678,1269017
+2012,Algeria,,DZ,Country,google,Arabic,ar,16865235,527283
+2024,Angola,,AO,Country,google,Portuguese,pt,20360878,1054686
+2031,Azerbaijan,,AZ,Country,google,Azeri,az,17347145,263799
+2032,Argentina,,AR,Country,google,Spanish,es,71745401,2636970
+2036,Australia,,AU,Country,google,English,en,328180848,16097189
+2040,Austria,,AT,Country,google,German,de,68853469,2635744
+2048,Bahrain,,BH,Country,google,Arabic,ar,15789562,448817
+2050,Bangladesh,,BD,Country,google,Bengali,bn,38359566,1627814
+2051,Armenia,,AM,Country,google,Armenian,hy,4386413,73333
+2056,Belgium,,BE,Country,google,French,fr,31128054,219537
+2056,Belgium,,BE,Country,google,Dutch,nl,76192108,2637849
+2056,Belgium,,BE,Country,google,German,de,23903854,527769
+2068,Bolivia,,BO,Country,google,Spanish,es,10163051,219922
+2070,"Bosnia and Herzegovina",,BA,Country,google,Bosnian,bs,3216021,188320
+2076,Brazil,,BR,Country,google,Portuguese,pt,200217183,10549854
+2100,Bulgaria,,BG,Country,google,Bulgarian,bg,9957611,376869
+2104,"Myanmar (Burma)",,MM,Country,google,English,en,18159687,527765
+2116,Cambodia,,KH,Country,google,English,en,18644348,527184
+2120,Cameroon,,CM,Country,google,French,fr,8812544,263612
+2124,Canada,,CA,Country,google,English,en,332155833,15994804
+2124,Canada,,CA,Country,google,French,fr,190591262,7879524
+2144,"Sri Lanka",,LK,Country,google,English,en,21110872,659783
+2152,Chile,,CL,Country,google,Spanish,es,52520717,1825815
+2158,Taiwan,,TW,Region,google,"Chinese (Traditional)",zh-TW,62028839,2630159
+2170,Colombia,,CO,Country,google,Spanish,es,64075150,2125972
+2188,"Costa Rica",,CR,Country,google,Spanish,es,16662624,439379
+2191,Croatia,,HR,Country,google,Croatian,hr,9643819,376760
+2196,Cyprus,,CY,Country,google,Greek,el,20753448,319802
+2196,Cyprus,,CY,Country,google,English,en,16785786,319825
+2203,Czechia,,CZ,Country,google,Czech,cs,26970015,1318083
+2208,Denmark,,DK,Country,google,Danish,da,38374905,2093957
+2218,Ecuador,,EC,Country,google,Spanish,es,24154690,659254
+2222,"El Salvador",,SV,Country,google,Spanish,es,9052695,187734
+2233,Estonia,,EE,Country,google,Estonian,et,4961338,164875
+2246,Finland,,FI,Country,google,Finnish,fi,30242863,1699388
+2250,France,,FR,Country,google,French,fr,261343841,19423326
+2276,Germany,,DE,Country,google,German,de,309079415,25842174
+2288,Ghana,,GH,Country,google,English,en,14463176,329916
+2300,Greece,,GR,Country,google,Greek,el,26495649,1313915
+2300,Greece,,GR,Country,google,English,en,12162147,526563
+2320,Guatemala,,GT,Country,google,Spanish,es,16458996,527543
+2344,"Hong Kong",,HK,Region,google,English,en,34723701,1055573
+2344,"Hong Kong",,HK,Region,google,"Chinese (Traditional)",zh-TW,69028119,2634960
+2348,Hungary,,HU,Country,google,Hungarian,hu,18981497,878247
+2356,India,,IN,Country,google,English,en,310337301,13168988
+2356,India,,IN,Country,google,Hindi,hi,156079253,10535798
+2360,Indonesia,,ID,Country,google,English,en,74108431,4003968
+2360,Indonesia,,ID,Country,google,Indonesian,id,112374381,5265342
+2372,Ireland,,IE,Country,google,English,en,70231285,2326823
+2376,Israel,,IL,Country,google,Hebrew,he,32408597,1736635
+2376,Israel,,IL,Country,google,Arabic,ar,20258715,527776
+2380,Italy,,IT,Country,google,Italian,it,159873832,10109623
+2384,"Cote d'Ivoire",,CI,Country,google,French,fr,11138484,329418
+2392,Japan,,JP,Country,google,Japanese,ja,325661759,15824096
+2398,Kazakhstan,,KZ,Country,google,Russian,ru,19820176,650889
+2400,Jordan,,JO,Country,google,Arabic,ar,11304981,525868
+2404,Kenya,,KE,Country,google,English,en,30245494,1055145
+2410,"South Korea",,KR,Country,google,Korean,ko,75320268,7338055
+2428,Latvia,,LV,Country,google,Latvian,lv,11878382,426371
+2440,Lithuania,,LT,Country,google,Lithuanian,lt,9422372,527900
+2458,Malaysia,,MY,Country,google,English,en,52893390,1881559
+2458,Malaysia,,MY,Country,google,Malay,ms,48740310,2450770
+2470,Malta,,MT,Country,google,English,en,4478727,52092
+2484,Mexico,,MX,Country,google,Spanish,es,123079035,5270823
+2492,Monaco,,MC,Country,google,French,fr,1347273,125924
+2498,Moldova,,MD,Country,google,Romanian,ro,3162985,155130
+2504,Morocco,,MA,Country,google,Arabic,ar,17902881,526465
+2504,Morocco,,MA,Country,google,French,fr,11245666,626711
+2528,Netherlands,,NL,Country,google,Dutch,nl,125140117,6432533
+2554,"New Zealand",,NZ,Country,google,English,en,44021525,1317977
+2558,Nicaragua,,NI,Country,google,Spanish,es,4951427,90989
+2566,Nigeria,,NG,Country,google,English,en,27770340,527605
+2578,Norway,,NO,Country,google,"Norwegian (Bokmål)",nb,40968586,2600839
+2586,Pakistan,,PK,Country,google,English,en,51865989,1202318
+2586,Pakistan,,PK,Country,google,Urdu,ur,21855513,307666
+2591,Panama,,PA,Country,google,Spanish,es,12159395,527464
+2600,Paraguay,,PY,Country,google,Spanish,es,8518510,188503
+2604,Peru,,PE,Country,google,Spanish,es,46360116,1318291
+2608,Philippines,,PH,Country,google,English,en,51416499,1830480
+2608,Philippines,,PH,Country,google,Tagalog,tl,45115736,1785844
+2616,Poland,,PL,Country,google,Polish,pl,58550111,2156586
+2620,Portugal,,PT,Country,google,Portuguese,pt,41389624,1498371
+2642,Romania,,RO,Country,google,Romanian,ro,25991449,1317789
+2682,"Saudi Arabia",,SA,Country,"google,amazon",Arabic,ar,55457969,2637627
+2682,"Saudi Arabia",,SA,Country,google,English,en,15972283,1319003
+2686,Senegal,,SN,Country,google,French,fr,6381990,175847
+2688,Serbia,,RS,Country,google,Serbian,sr,7710176,263649
+2702,Singapore,,SG,Country,google,English,en,74687667,2341433
+2702,Singapore,,SG,Country,google,"Chinese (Simplified)",zh-CN,33168686,527491
+2703,Slovakia,,SK,Country,google,Slovak,sk,13164517,659304
+2704,Vietnam,,VN,Country,google,English,en,20513254,527237
+2704,Vietnam,,VN,Country,google,Vietnamese,vi,41315773,1447704
+2705,Slovenia,,SI,Country,google,Slovenian,sl,8106415,329613
+2710,"South Africa",,ZA,Country,google,English,en,67532048,2351567
+2724,Spain,,ES,Country,google,Spanish,es,191994098,8521703
+2752,Sweden,,SE,Country,google,Swedish,sv,51189332,2059501
+2756,Switzerland,,CH,Country,google,German,de,88622606,2639209
+2756,Switzerland,,CH,Country,google,French,fr,82660251,1489320
+2756,Switzerland,,CH,Country,google,Italian,it,17057168,527362
+2764,Thailand,,TH,Country,google,Thai,th,54233600,2631448
+2784,"United Arab Emirates",,AE,Country,"google,amazon",Arabic,ar,41438509,1318712
+2784,"United Arab Emirates",,AE,Country,google,English,en,52091997,1307991
+2788,Tunisia,,TN,Country,google,Arabic,ar,11726117,293229
+2792,Turkiye,,TR,Country,google,Turkish,tr,61638623,2637765
+2804,Ukraine,,UA,Country,google,Ukrainian,uk,147082450,7875934
+2804,Ukraine,,UA,Country,google,Russian,ru,121239236,2607272
+2807,"North Macedonia",,MK,Country,google,Macedonian,mk,10540931,155143
+2818,Egypt,,EG,Country,"google,amazon",Arabic,ar,39897659,2304214
+2818,Egypt,,EG,Country,google,English,en,25703266,527687
+2826,"United Kingdom",,GB,Country,google,English,en,550399474,31822778
+2840,"United States",,US,Country,"google,bing,amazon",English,en,1258075354,184978252
+2840,"United States",,US,Country,google,Spanish,es,176729776,5176375
+2854,"Burkina Faso",,BF,Country,google,French,fr,6017255,175815
+2858,Uruguay,,UY,Country,google,Spanish,es,14812693,376758
+2862,Venezuela,,VE,Country,google,Spanish,es,53327401,2350812
